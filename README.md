@@ -1,73 +1,106 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# Sophon API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A RESTful backend for a social blogging platform (Medium.com clone), built on the [RealWorld](https://github.com/gothinkster/realworld) spec. Features article management, user profiles, follow/unfollow, favorites, comments, tags, and AI-assisted article generation via Google Gemini.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Tech Stack
 
-## Description
+- **Framework:** NestJS (TypeScript)
+- **Database:** PostgreSQL + TypeORM
+- **Auth:** Cookie-session + JWT
+- **AI:** Vercel AI SDK + Google Gemini 2.0 Flash
+- **Docs:** Swagger (auto-generated)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Prerequisites
 
-## Installation
+- Node.js >= 20
+- Docker (for local PostgreSQL)
+
+## Getting Started
+
+**1. Install dependencies**
 
 ```bash
-$ npm install
+npm install
 ```
 
-## Running the app
+**2. Configure environment**
+
+Copy `.env.development` and fill in your values. Required variables:
+
+```env
+NODE_ENV=development
+PORT=3010
+
+DB_TYPE=postgres
+DB_NAME=
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=
+DB_PASSWORD=
+
+COOKIE_KEY=
+JWT_SECRET=
+GOOGLE_GENERATIVE_AI_API_KEY=
+
+LOCAL_CLIENT_ORIGIN=http://localhost:5173
+SOPHON_CLIENT_ORIGIN=
+```
+
+**3. Start the database**
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm run start:db:dev
 ```
 
-## Test
+**4. Start the server**
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm run start:dev
 ```
 
-## Support
+The API is available at `http://localhost:3010/api/v1`.  
+Swagger UI is at `http://localhost:3010/api`.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## Scripts
 
-## Stay in touch
+| Script | Description |
+|---|---|
+| `npm run start:dev` | Start in watch mode (development) |
+| `npm run build` | Compile to `dist/` |
+| `npm run start:prod` | Run compiled production build |
+| `npm run lint` | Lint and auto-fix |
+| `npm run test` | Run unit tests |
+| `npm run test:e2e` | Run end-to-end tests |
+| `npm run test:cov` | Run tests with coverage report |
 
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## Database Migrations
+
+```bash
+# Generate a new migration
+npm run migration:generate:dev -- src/database/migrations/MigrationName
+
+# Apply pending migrations
+npm run migration:run:dev
+
+# Revert the last migration
+npm run migration:revert:dev
+```
+
+> In development, `synchronize: true` is active — migrations are not required locally. Migrations run automatically in test and production environments.
+
+## API Overview
+
+All endpoints are prefixed with `/api/v1`.
+
+| Resource | Base path |
+|---|---|
+| Users / Auth | `/api/v1/users` |
+| Profiles | `/api/v1/profiles` |
+| Articles | `/api/v1/articles` |
+| Comments | `/api/v1/articles/:slug/comments` |
+| Tags | `/api/v1/tags` |
+| Roles | `/api/v1/roles` |
 
 ## License
 
-Nest is [MIT licensed](LICENSE).
+UNLICENSED — private project.
