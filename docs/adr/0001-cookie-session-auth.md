@@ -1,0 +1,5 @@
+# Cookie session is the canonical auth mechanism, not the JWT it also issues
+
+The codebase contains two auth mechanisms side by side: `AuthService.login`/`register` issue a JWT (via `@nestjs/jwt`) and return it on the User, but `UserController` also sets `session.userId` on the `cookie-session` cookie, and every guard/middleware that actually authorizes a request (`AuthGuard`, `CurrentUserMiddleware`, `AdminGuard`) reads the session, never the JWT. No route reads an `Authorization` header. The frontend mirrors this split (see `sophon-blog`'s ADR on its dead Axios/bearer client).
+
+**Decision**: treat the session cookie as the one real auth mechanism. The JWT is vestigial — keep issuing it (removing it is a cross-repo, low-value change) but do not build new authorization logic on it, and don't assume a `Bearer` token will ever reach a guard. If a genuine stateless-JWT migration is wanted, it needs to be a deliberate, coordinated change across both repos (guards, middleware, CORS/cookie config, and the frontend's Axios client and `auth.store`), not an incremental addition.

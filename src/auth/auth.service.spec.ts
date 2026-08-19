@@ -1,12 +1,13 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { JwtService } from '@nestjs/jwt';
 import { AuthService } from './auth.service';
-import { UsersService } from '../models/user/user.service';
+import { UserService } from '../models/user/user.service';
 import { User } from '../models/user/entities/user.entity';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 
 describe('AuthService', () => {
   let service: AuthService;
-  let usersServiceMock: Partial<UsersService>;
+  let usersServiceMock: Partial<UserService>;
 
   let usernameMock: string;
   let emailMock: string;
@@ -30,14 +31,28 @@ describe('AuthService', () => {
         users.push(user);
         return Promise.resolve(user);
       },
+      findByUsername: (username: string) => {
+        const filteredUsers = users.filter(
+          (user) => user.username === username,
+        );
+        return Promise.resolve(filteredUsers);
+      },
+      findByEmail: (email: string) => {
+        const user = users.find((user) => user.email === email);
+        return Promise.resolve(user ?? null);
+      },
     };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthService,
         {
-          provide: UsersService,
+          provide: UserService,
           useValue: usersServiceMock,
+        },
+        {
+          provide: JwtService,
+          useValue: { sign: () => 'mock-jwt-token' },
         },
       ],
     }).compile();

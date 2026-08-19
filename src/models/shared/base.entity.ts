@@ -1,6 +1,6 @@
-import { 
-  PrimaryGeneratedColumn, 
-  CreateDateColumn, 
+import {
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
 

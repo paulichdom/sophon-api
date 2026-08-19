@@ -1,5 +1,11 @@
 import { Type } from 'class-transformer';
-import { IsEmail, IsNotEmpty, IsOptional, IsString, ValidateNested } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  ValidateNested,
+} from 'class-validator';
 
 export class UpdateUserData {
   @IsEmail()
@@ -15,5 +21,5 @@ export class UpdateUserDto {
   @IsNotEmpty()
   @ValidateNested()
   @Type(() => UpdateUserData)
-  user: UpdateUserData
+  user: UpdateUserData;
 }

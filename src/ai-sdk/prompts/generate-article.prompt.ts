@@ -21,5 +21,3 @@ export const system =
   `- body: detailed content in HTML format. For example:\n${ARTICLE_BODY_FORMAT_EXAMPLE}\n` +
   `- tagList: relevant keywords array\n` +
   `Output only valid JSON conforming exactly to the schema.`;
-
-  

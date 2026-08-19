@@ -28,5 +28,5 @@ export class CommentDto {
 export class CommentListDto {
   @Expose()
   @Type(() => CommentDataDto)
-  comments: CommentDataDto[]
+  comments: CommentDataDto[];
 }

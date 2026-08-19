@@ -33,7 +33,7 @@ describe('UsersController', () => {
 
     authServiceMock = {
       login: (email: string, password: string) => {
-        return Promise.resolve({ id: 1, email, password } as User);
+        return Promise.resolve({ user: { id: 1, email, password } as User });
       },
     };
     const module: TestingModule = await Test.createTestingModule({
@@ -57,10 +57,10 @@ describe('UsersController', () => {
     expect(controller).toBeDefined();
   });
 
-  it('findAllUsers returns a list of users with the given email', async () => {
-    const users = await controller.findAllUsers(emailMock);
-    expect(users.length).toEqual(1);
-    expect(users[0].email).toEqual(emailMock);
+  it('findByEmail returns a list of users with the given email', async () => {
+    const result = await controller.findByEmail(emailMock);
+    expect(result.user.length).toEqual(1);
+    expect(result.user[0].email).toEqual(emailMock);
   });
 
   it('findUser returns a single user with the given id', async () => {
@@ -76,12 +76,12 @@ describe('UsersController', () => {
 
   it('login updates session object and returns user', async () => {
     const session = { userId: -10 };
-    const user = await controller.login(
-      { email: emailMock, password: passwordMock },
+    const result = await controller.login(
+      { user: { email: emailMock, password: passwordMock } },
       session,
     );
 
-    expect(user.id).toEqual(1);
+    expect(result.user.id).toEqual(1);
     expect(session.userId).toEqual(1);
   });
 });

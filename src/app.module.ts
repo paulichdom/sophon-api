@@ -13,7 +13,7 @@ import { ProfileModule } from './models/profile/profile.module';
 import { RoleModule } from './models/role/role.module';
 import { CommentModule } from './models/comment/comment.module';
 import { TagModule } from './models/tag/tag.module';
-const cookieSession = require('cookie-session');
+import cookieSession = require('cookie-session');
 
 @Module({
   imports: [
@@ -47,7 +47,6 @@ const cookieSession = require('cookie-session');
     },
   ],
 })
-
 export class AppModule {
   constructor(private configService: ConfigService) {}
 
@@ -59,8 +58,9 @@ export class AppModule {
         cookieSession({
           keys: [this.configService.get('COOKIE_KEY')],
           secure: process.env.NODE_ENV === 'production',
-          sameSite: process.env.NODE_ENV === 'production' ? "none" : 'lax',
-          domain: process.env.NODE_ENV === 'production' ? undefined : 'localhost'
+          sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+          domain:
+            process.env.NODE_ENV === 'production' ? undefined : 'localhost',
         }),
       )
       .forRoutes('*');

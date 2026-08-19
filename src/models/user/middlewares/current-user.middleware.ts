@@ -5,6 +5,7 @@ import { UserService } from '../user.service';
 import { User } from '../entities/user.entity';
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace -- `declare global` module augmentation requires `namespace`, no ES2015 equivalent exists
   namespace Express {
     interface Request {
       currentUser?: User;

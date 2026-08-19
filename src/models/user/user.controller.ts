@@ -20,7 +20,6 @@ import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { LoginUserDto } from './dto/login-user.dto';
-import { RegisteredUserDto } from './dto/registered-user.dto';
 import { AuthUserDto } from './dto/auth-user.dto';
 
 @Controller('users')
@@ -39,7 +38,7 @@ export class UserController {
       email,
       password,
     );
-    
+
     session.userId = registeredUser.id;
     return { user: registeredUser };
   }
@@ -50,7 +49,7 @@ export class UserController {
     const { email, password } = body.user;
     const authUser = await this.authService.login(email, password);
     session.userId = authUser.user.id;
-    
+
     return authUser;
   }
 

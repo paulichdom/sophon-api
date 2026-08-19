@@ -20,7 +20,7 @@ export class User extends BaseEntity {
   @Column({ unique: true })
   email: string;
 
-  @Column({nullable: true})
+  @Column({ nullable: true })
   username: string;
 
   @Column()
@@ -47,7 +47,6 @@ export class User extends BaseEntity {
   @ManyToMany(() => Article, (article) => article.favoritedBy, {
     cascade: true,
   })
-
   @ManyToMany(() => Article, (article) => article.favoritedBy, {
     cascade: true,
     onDelete: 'CASCADE',
@@ -58,14 +57,14 @@ export class User extends BaseEntity {
   @OneToMany(() => CommentEntity, (comment) => comment.author)
   comments: CommentEntity[];
 
-  @ManyToMany(() => User, user => user.followers)
-  @JoinTable({ 
+  @ManyToMany(() => User, (user) => user.followers)
+  @JoinTable({
     name: 'user_followers',
     joinColumn: { name: 'followingId', referencedColumnName: 'id' },
     inverseJoinColumn: { name: 'followerId', referencedColumnName: 'id' },
   })
   following: User[];
 
-  @ManyToMany(() => User, user => user.following)
+  @ManyToMany(() => User, (user) => user.following)
   followers: User[];
 }

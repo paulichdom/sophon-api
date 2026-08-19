@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 
@@ -52,7 +56,7 @@ export class UserService {
     if (!id) {
       return null;
     }
-    
+
     return this.userRepository.findOne({
       where: { id },
       relations: ['profile', 'roles'],

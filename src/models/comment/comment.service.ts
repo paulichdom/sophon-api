@@ -50,15 +50,17 @@ export class CommentService {
   async remove(slug: string, commentId: number) {
     const comment = await this.commentRepository.findOne({
       where: { id: commentId },
-      relations: ["article"]
+      relations: ['article'],
     });
 
     if (!comment) {
       throw new NotFoundException('Comment not found');
     }
 
-    if(comment.article.slug !== slug) {
-      throw new NotFoundException('Comment does not belong to the specified article')
+    if (comment.article.slug !== slug) {
+      throw new NotFoundException(
+        'Comment does not belong to the specified article',
+      );
     }
 
     return this.commentRepository.remove(comment);

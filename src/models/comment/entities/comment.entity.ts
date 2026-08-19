@@ -1,19 +1,19 @@
-import { Column, Entity, ManyToOne } from "typeorm";
+import { Column, Entity, ManyToOne } from 'typeorm';
 
-import { BaseEntity } from "../../shared/base.entity";
-import { User } from "../../user/entities/user.entity";
-import { Article } from "../../article/entities/article.entity";
+import { BaseEntity } from '../../shared/base.entity';
+import { User } from '../../user/entities/user.entity';
+import { Article } from '../../article/entities/article.entity';
 
-@Entity({name: 'comment'})
+@Entity({ name: 'comment' })
 export class CommentEntity extends BaseEntity {
   @Column()
   body: string;
 
   @ManyToOne(() => User, (user) => user.comments)
-  author: User
+  author: User;
 
   @ManyToOne(() => Article, (article) => article.comments, {
-    onDelete: 'CASCADE'
+    onDelete: 'CASCADE',
   })
   article: Article;
 }

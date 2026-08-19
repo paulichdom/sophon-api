@@ -15,5 +15,5 @@ export class LoginUserDto {
   @IsNotEmpty()
   @ValidateNested()
   @Type(() => LoginUserData)
-  user: LoginUserData
+  user: LoginUserData;
 }

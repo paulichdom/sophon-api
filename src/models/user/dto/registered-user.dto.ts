@@ -14,5 +14,5 @@ export class RegisteredUserData {
 export class RegisteredUserDto {
   @Expose()
   @Type(() => RegisteredUserData)
-  user: RegisteredUserData
+  user: RegisteredUserData;
 }

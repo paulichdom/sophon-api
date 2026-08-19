@@ -31,7 +31,7 @@ describe('Authentication System', () => {
       })
       .expect(201)
       .then((response) => {
-        const { username, id, email } = response.body;
+        const { id, email } = response.body;
         expect(id).toBeDefined();
         expect(email).toEqual(user.email);
       });

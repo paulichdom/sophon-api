@@ -26,5 +26,5 @@ export class AuthUserData {
 export class AuthUserDto {
   @Expose()
   @Type(() => AuthUserData)
-  user: AuthUserData
+  user: AuthUserData;
 }

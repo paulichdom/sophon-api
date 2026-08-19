@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -24,7 +23,7 @@ export class ArticleService {
   ) {}
 
   async create({ article: articleData }: CreateArticleDto, user: User) {
-    let tags = [];
+    const tags = [];
 
     if (articleData.tagList && articleData.tagList.length > 0) {
       for (const tag of articleData.tagList) {
@@ -169,13 +168,13 @@ export class ArticleService {
       relations: ['favoritedBy', 'author', 'author.profile', 'tags'],
     });
 
-    article.author.id
+    article.author.id;
 
     if (!article) {
       throw new NotFoundException(`Article ${slug} not found`);
     }
 
-    if(article.author.id === user.id) {
+    if (article.author.id === user.id) {
       throw new ForbiddenException("You can't favorite your own article");
     }
 
@@ -253,7 +252,7 @@ export class ArticleService {
 
   async remove(slug: string, user: User) {
     // TODO: Allow delete if there are comments? Or throw ConflictException
-    let article = await this.articleRepository.findOne({
+    const article = await this.articleRepository.findOne({
       where: { slug },
       relations: ['author', 'tags'],
     });
